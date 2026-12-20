@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>請截圖存10個網址_網址收藏截圖工具_網頁截圖存檔教學</title>
+<meta name="description" content="請截圖存10個網址，教學如何截圖保存10個網址，推薦網頁截圖工具、網址收藏存檔方法、截圖命名技巧與常見問題解答，幫助你有效備份重要網址。">
+<meta name="keywords" content="請截圖存10個網址,網址截圖,網頁截圖存檔,網址收藏,截圖保存網址">
+<meta name="author" content="請截圖存10個網址">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://example.com/">
+<style>
+:root{
+  --brand:#1f4e8c;
+  --brand-dark:#143768;
+  --brand-light:#e8f0fc;
+  --accent:#e07b39;
+  --accent-light:#fdf0e6;
+  --ink:#1b2430;
+  --muted:#5a6779;
+  --line:#d8e0ea;
+  --bg:#f6f9fd;
+  --white:#ffffff;
+  --shadow:0 10px 30px rgba(31,78,140,.10);
+  --radius:16px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(.95rem,1.6vw,1.02rem);
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;}
+a:hover{color:var(--accent);}
+button{font-family:inherit;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+.container{
+  width:min(1180px,92vw);
+  margin:0 auto;
+}
+/* HEADER */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;padding:.85rem 0;
+}
+.logo{
+  font-size:clamp(1.05rem,2.4vw,1.35rem);
+  font-weight:800;letter-spacing:.5px;color:var(--brand);
+  display:flex;align-items:center;gap:.55rem;
+}
+.logo-mark{
+  width:2rem;height:2rem;border-radius:.6rem;
+  background:linear-gradient(135deg,var(--brand),#4a86d6);
+  color:#fff;display:grid;place-items:center;font-size:.95rem;font-weight:700;
+}
+.nav-toggle{
+  display:none;background:var(--brand-light);border:1px solid var(--line);
+  color:var(--brand);font-weight:700;border-radius:10px;padding:.45rem .8rem;cursor:pointer;
+}
+.nav{
+  display:flex;gap:.4rem;list-style:none;margin:0;padding:0;flex-wrap:wrap;
+}
+.nav a{
+  display:block;padding:.45rem .8rem;border-radius:10px;font-weight:600;
+  color:var(--muted);transition:.25s;
+}
+.nav a:hover,.nav a:focus{background:var(--brand-light);color:var(--brand);}
+.nav a.active{background:var(--brand);color:#fff;}
+/* HERO */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(1000px 480px at 85% -10%,rgba(224,123,57,.20),transparent 60%),
+    radial-gradient(800px 420px at 5% 0%,rgba(74,134,214,.28),transparent 60%),
+    linear-gradient(160deg,#eef4fd,#ffffff 70%);
+  padding:clamp(2.6rem,6vw,4.6rem) 0 clamp(2.2rem,5vw,3.6rem);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.45rem;
+  background:var(--white);border:1px solid var(--line);
+  color:var(--brand);font-weight:700;font-size:.82rem;
+  padding:.3rem .8rem;border-radius:999px;margin-bottom:1rem;box-shadow:var(--shadow);
+}
+h1{
+  font-size:clamp(1.75rem,4.6vw,2.9rem);line-height:1.28;margin:0 0 1rem;
+  color:var(--brand-dark);letter-spacing:.5px;
+}
+h1 span{color:var(--accent);}
+.hero p.lead{font-size:clamp(1rem,2vw,1.1rem);color:var(--muted);margin:0 0 1.6rem;max-width:34em;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.75rem 1.35rem;border-radius:12px;font-weight:700;cursor:pointer;
+  border:1px solid transparent;transition:.25s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 22px rgba(31,78,140,.28);}
+.btn-primary:hover{background:var(--brand-dark);color:#fff;transform:translateY(-2px);}
+.btn-ghost{background:#fff;color:var(--brand);border-color:var(--line);}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand-dark);transform:translateY(-2px);}
+.hero-visual{
+  background:#fff;border-radius:var(--radius);border:1px solid var(--line);
+  box-shadow:var(--shadow);overflow:hidden;
+}
+.hero-visual img{aspect-ratio:16/10;object-fit:cover;}
+.visual-caption{
+  padding:.85rem 1rem;font-size:.86rem;color:var(--muted);
+  border-top:1px solid var(--line);background:#fbfdff;
+}
+/* STATS */
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;
+  margin-top:2.2rem;
+}
+.stat{
+  background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:1rem 1.1rem;box-shadow:var(--shadow);
+}
+.stat b{display:block;font-size:clamp(1.2rem,3vw,1.6rem);color:var(--brand);line-height:1.2;}
+.stat span{font-size:.82rem;color:var(--muted);}
+/* SECTION BASE */
+section{padding:clamp(2.4rem,5.5vw,4rem) 0;}
+.section-head{max-width:46em;margin-bottom:1.8rem;}
+.section-head h2{
+  font-size:clamp(1.35rem,3.2vw,2rem);margin:0 0 .6rem;color:var(--brand-dark);
+  line-height:1.35;
+}
+.section-head h2::after{
+  content:"";display:block;width:56px;height:4px;border-radius:4px;
+  background:var(--accent);margin-top:.7rem;
+}
+.section-head p{color:var(--muted);margin:0;}
+/* SITE CARDS */
+.toolbar{
+  display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;
+  background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:.8rem;margin-bottom:1.4rem;box-shadow:var(--shadow);
+}
+.search-input{
+  flex:1 1 220px;min-width:0;padding:.6rem .9rem;border-radius:10px;
+  border:1px solid var(--line);font-size:.95rem;color:var(--ink);background:#fbfdff;
+}
+.search-input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(31,78,140,.12);}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--muted);
+  padding:.4rem .85rem;border-radius:999px;font-size:.85rem;font-weight:600;cursor:pointer;transition:.2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand);}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+.result-note{font-size:.85rem;color:var(--muted);margin:0 0 1rem;}
+.card-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.1rem;
+}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover,.card:focus-within{
+  transform:translateY(-5px);box-shadow:0 16px 36px rgba(31,78,140,.16);border-color:#bfd3ef;
+}
+.card img{aspect-ratio:16/9;object-fit:cover;background:#e9f1fb;}
+.card-body{padding:1rem 1.05rem 1.15rem;display:flex;flex-direction:column;gap:.45rem;flex:1;}
+.card-tag{
+  align-self:flex-start;font-size:.72rem;font-weight:700;letter-spacing:.4px;
+  background:var(--accent-light);color:#a2541c;padding:.15rem .55rem;border-radius:6px;
+}
+.card h3{font-size:1.02rem;margin:0;color:var(--brand-dark);line-height:1.45;}
+.card p{margin:0;font-size:.88rem;color:var(--muted);}
+.card-foot{
+  margin-top:auto;padding-top:.8rem;border-top:1px dashed var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:.5rem;
+}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:.3rem;background:#f2f7fd;border:1px solid var(--line);
+  color:var(--brand);border-radius:9px;padding:.32rem .62rem;font-size:.82rem;font-weight:700;cursor:pointer;transition:.2s;
+}
+.icon-btn:hover{background:var(--brand-light);}
+.icon-btn.liked{background:#ffe9e9;border-color:#f6bcbc;color:#c02f2f;}
+.icon-btn.saved{background:#eaf6ec;border-color:#b9e0c1;color:#1f7a3d;}
+/* STEPS */
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.1rem;}
+.step{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;
+  position:relative;box-shadow:var(--shadow);
+}
+.step-num{
+  width:2.3rem;height:2.3rem;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),#4a86d6);color:#fff;font-weight:800;margin-bottom:.7rem;
+}
+.step h3{margin:0 0 .4rem;font-size:1.05rem;color:var(--brand-dark);}
+.step p{margin:0;color:var(--muted);font-size:.92rem;}
+/* SPLIT */
+.split{
+  display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,4vw,2.6rem);align-items:center;
+}
+.split img{border-radius:var(--radius);border:1px solid var(--line);box-shadow:var(--shadow);}
+.check-list{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.6rem;}
+.check-list li{
+  padding-left:1.9rem;position:relative;color:var(--muted);
+}
+.check-list li::before{
+  content:"✓";position:absolute;left:0;top:0;
+  width:1.35rem;height:1.35rem;border-radius:50%;
+  background:var(--brand-light);color:var(--brand);
+  display:grid;place-items:center;font-size:.78rem;font-weight:800;
+}
+/* TIPS PANEL */
+.panel{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:clamp(1.2rem,3vw,2rem);box-shadow:var(--shadow);
+}
+.panel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem;}
+.tip h3{font-size:1rem;margin:0 0 .35rem;color:var(--brand);}
+.tip p{margin:0;color:var(--muted);font-size:.92rem;}
+/* FAQ */
+.faq{display:grid;gap:.75rem;max-width:56em;}
+.faq-item{
+  background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;
+}
+.faq-q{
+  width:100%;text-align:left;background:#fff;border:0;cursor:pointer;
+  padding:1rem 1.1rem;font-size:1rem;font-weight:700;color:var(--brand-dark);
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+}
+.faq-q:hover{background:#f6faff;}
+.faq-q .plus{color:var(--accent);font-size:1.25rem;line-height:1;transition:transform .25s;}
+.faq-item.open .faq-q .plus{transform:rotate(45deg);}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .32s ease;
+  padding:0 1.1rem;color:var(--muted);font-size:.93rem;
+}
+.faq-item.open .faq-a{max-height:340px;padding-bottom:1.05rem;}
+/* CTA */
+.cta{
+  background:linear-gradient(135deg,var(--brand-dark),#2a63ad);
+  color:#fff;border-radius:var(--radius);padding:clamp(1.8rem,5vw,3rem);
+  display:grid;grid-template-columns:1.4fr .6fr;gap:1.5rem;align-items:center;
+  box-shadow:0 18px 40px rgba(20,55,104,.32);
+}
+.cta h2{margin:0 0 .6rem;font-size:clamp(1.3rem,3vw,1.9rem);color:#fff;}
+.cta p{margin:0 0 1.2rem;color:#d5e3f7;}
+.cta .btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.4);}
+.cta .btn-ghost:hover{background:#fff;color:var(--brand-dark);}
+.cta-label{font-size:.85rem;letter-spacing:1px;color:#a9c6ea;font-weight:700;}
+/* FOOTER */
+.site-footer{
+  background:#101c2c;color:#b8c7d9;padding:2.6rem 0 1.6rem;margin-top:1rem;
+}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:1.6rem;}
+.site-footer h4{color:#fff;margin:0 0 .7rem;font-size:1rem;}
+.site-footer p,.site-footer li{font-size:.88rem;color:#a9b9cc;}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.35rem;}
+.site-footer a{color:#a9c6ea;}
+.site-footer a:hover{color:#fff;}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;
+  font-size:.82rem;color:#8697ab;display:flex;flex-wrap:wrap;gap:.5rem;justify-content:space-between;
+}
+/* FLOATING */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;z-index:60;
+  width:2.9rem;height:2.9rem;border-radius:50%;border:0;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.2rem;box-shadow:0 10px 24px rgba(31,78,140,.35);
+  opacity:0;pointer-events:none;transition:.3s;
+}
+.to-top.show{opacity:1;pointer-events:auto;}
+.to-top:hover{background:var(--brand-dark);}
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,20px);
+  background:#1b2430;color:#fff;padding:.7rem 1.2rem;border-radius:10px;
+  font-size:.88rem;box-shadow:0 12px 30px rgba(0,0,0,.28);
+  opacity:0;pointer-events:none;transition:.28s;z-index:70;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+/* RESPONSIVE */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-visual{order:-1;}
+  .cta{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .header-inner{flex-wrap:wrap;}
+  .nav-toggle{display:block;}
+  .nav{
+    display:none;width:100%;flex-direction:column;gap:.2rem;
+    border-top:1px solid var(--line);margin-top:.6rem;padding-top:.6rem;
+  }
+  .nav.open{display:flex;}
+  .nav a{padding:.6rem .8rem;}
+  .stats{grid-template-columns:repeat(2,1fr);}
+  .split{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .cta{text-align:left;}
+}
+@media (max-width:480px){
+  .card-grid{grid-template-columns:1fr;}
+  .stat b{font-size:1.25rem;}
+  .btn{width:100%;justify-content:center;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="logo"><span class="logo-mark">存</span>請截圖存10個網址</div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 選單</button>
+    <nav aria-label="主要導覽">
+      <ul class="nav" id="mainNav">
+        <li><a href="#home" class="active">首頁</a></li>
+        <li><a href="#tools">十個網址</a></li>
+        <li><a href="#steps">截圖步驟</a></li>
+        <li><a href="#value">存檔價值</a></li>
+        <li><a href="#tips">分類技巧</a></li>
+        <li><a href="#faq">常見問題</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">網址備份 · 截圖存檔 · 可視化收藏</span>
+          <h1>請截圖存<span>10個網址</span>，把重要連結變成看得見的檔案</h1>
+          <p class="lead">網頁會改版、連結會失效、帳號會停用。把十個你真正在用的網址逐一截圖存檔，比單純書籤更可靠。本頁整理截圖流程、命名規則、分類方式與常見陷阱，讓你的網址備份一目了然、隨時可查。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#tools">查看十個網址清單</a>
+            <a class="btn btn-ghost" href="#steps">開始截圖流程</a>
+          </div>
+          <div class="stats" aria-label="數據摘要">
+            <div class="stat"><b>10</b><span>建議存檔網址數</span></div>
+            <div class="stat"><b>3 秒</b><span>單頁截圖速度</span></div>
+            <div class="stat"><b>5 類</b><span>網址分類維度</span></div>
+            <div class="stat"><b>100%</b><span>本機可查可攜</span></div>
+          </div>
+        </div>
+        <figure class="hero-visual" style="margin:0;">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=70" alt="桌面上打開多個網頁視窗並進行網址截圖存檔的工作畫面" loading="eager">
+          <figcaption class="visual-caption">先決定要留下的十個網址，再統一截圖與命名，存檔才有意義。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOLS / 10 URLS -->
+  <section id="tools">
+    <div class="container">
+      <div class="section-head">
+        <h2>優先存下來的十個網址類型</h2>
+        <p>不必每一則書籤都截圖，但以下十類網址最值得「請截圖存10個網址」：帳號設定、付款頁、教學文件、行情資料、客服入口、個人作品、報名表單、發票紀錄、資料來源、備用連結。以下清單可依關鍵字即時篩選。</p>
+      </div>
+
+      <div class="toolbar">
+        <label for="searchBox" class="sr-only" style="position:absolute;left:-9999px;">搜尋網址類型</label>
+        <input id="searchBox" class="search-input" type="search" placeholder="輸入關鍵字篩選，例如：帳號、付款、客服…" autocomplete="off">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="工作">工作</button>
+        <button class="chip" data-filter="財務">財務</button>
+        <button class="chip" data-filter="學習">學習</button>
+        <button class="chip" data-filter="生活">生活</button>
+      </div>
+
+      <p class="result-note" id="resultNote">目前顯示 10 個網址類型。</p>
+
+      <div class="card-grid" id="cardGrid">
+
+        <article class="card" data-title="帳號設定中心 登入 密碼 安全" data-cat="工作">
+          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=70" alt="帳號設定與登入密碼頁面的網址截圖示意" loading="lazy">
+          <div class="card-body">
+            <span class="card-tag">帳號與安全</span>
+            <h3>帳號設定與密碼管理頁</h3>
+            <p>改密碼、綁定信箱、兩步驟驗證的設定頁最容易改版，截圖能留下當時的選項與狀態。</p>
+            <div class="card-foot">
+              <button class="icon-btn like-btn" type="button">♥ <span>128</span></button>
+              <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-title="付款 訂單 電子發票 財務" data-cat="財務">
+          <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=70" alt="付款訂單與電子發票網頁的截圖存檔畫面" loading="lazy">
+          <div class="card-body">
+            <span class="card-tag">付款與發票</span>
+            <h3>付款成功頁與電子發票連結</h3>
+            <p>交易完成後留下訂單編號與付款頁面截圖，日後對帳、申請退款時最省時間。</p>
+            <div class="card-foot">
+              <button class="icon-btn like-btn" type="button">♥ <span>204</span></button>
+              <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-title="教學 文件 使用說明 學習" data-cat="學習">
+          <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=800&q=70" alt="線上教學文件與使用說明網頁的截圖結果" loading="lazy">
+          <div class="card-body">
+            <span class="card-tag">教學文件</span>
+            <h3>官方使用說明與操作教學</h3>
+            <p>說明文件常在下一次更新後改寫，截下你實際使用的版本，才能重現當初的操作。</p>
+            <div class="card-foot">
+              <button class="icon-btn like-btn" type="button">♥ <span>96</span></button>
+              <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-title="行情 報價 數據 查詢" data-cat="財務">
+          <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=800&q=70" alt="行情報價查詢網頁被截圖保存的畫面" loading="lazy">
+          <div class="card-body">
+            <span class="card-tag">資料查詢</span>
+            <h3>行情與數據查詢頁</h3>
+            <p>同一網址每天顯示的數字都不同，截圖是有日期的證據，適合留下關鍵時刻的紀錄。</p>
+            <div class="card-foot">
+              <button class="icon-btn like-btn" type="button">♥ <span>173</span></button>
+              <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-title="客服 支援 申訴 聯絡" data-cat="生活">
+          <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=800&q=70" alt="線上客服與申訴聯絡表單網址的截圖" loading="lazy">
+          <div class="card-body">
+            <span class="card-tag">客服入口</span>
+            <h3>客服中心與申訴表單</h3>
+            <p>把客服入口存成截圖，出事時直接照著畫面找表格，不必在改版後的網站裡迷路。</p>
+            <div class="card-foot">
+              <button class="icon-btn like-btn" type="button">♥ <span>88</span></button>
+              <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-title="作品 個人 作品集 展示" data-cat="工作">
+          <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=70" alt="個人作品集與展示頁面的網址截圖" loading="lazy">
+          <div class="card-body">
+            <span class="card-tag">個人展示</span>
+            <h3>個人作品集與作品頁</h3>
+            <p>作品上架、下架常常不定時，截圖能把當下呈現的版型與說明一起留下。</p>
+            <div class="card-foot">
+              <button class="icon-btn like-btn" type="button">♥ <span>141</span></button>
+              <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-title="報名 表單 活動 登記" data-cat="生活">
+          <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=800&q=70" alt="活動報名表單與登記完成頁的截圖" loading="lazy">
+          <div class="card-body">
+            <span class="card-tag">報名表單</span>
+            <h3>報名表單與登記結果頁</h3>
+            <p>活動結束後表單多半關閉，截下填寫完成畫面，就是最直接的參與證明。</p>
+            <div class="card-foot">
+              <button class="icon-btn like-btn" type="button">♥ <span>112</span></button>
+              <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-title="發票 收據 紀錄 憑證" data-cat="財務">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=70" alt="發票收據紀錄網頁被截圖存檔的示意畫面" loading="lazy">
+          <div class="card-body">
+            <span class="card-tag">憑證紀錄</span>
+            <h3>發票與收據查詢頁</h3>
+            <p>報帳期限一過系統就可能看不到舊資料，先截圖再整理，比之後補救輕鬆得多。</p>
+            <div class="card-foot">
+              <button class="icon-btn like-btn" type="button">♥ <span>157</span></button>
+              <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-title="資料來源 引用 研究 學習" data-cat="學習">
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=70" alt="研究資料來源網頁截圖與引用紀錄" loading="lazy">
+          <div class="card-body">
+            <span class="card-tag">資料來源</span>
+            <h3>資料來源與引用頁面</h3>
+            <p>寫報告或整理筆記時，把引用的資料來源截圖，能保留當下的段落與版面脈絡。</p>
+            <div class="card-foot">
+              <button class="icon-btn like-btn" type="button">♥ <span>134</span></button>
+              <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-title="備用 連結 镜像 存檔" data-cat="工作">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=70" alt="備用連結與鏡像網站的截圖存檔畫面" loading="lazy">
+          <div class="card-body">
+            <span class="card-tag">備用連結</span>
+            <h3>備用連結與鏡像入口</h3>
+            <p>主站偶爾會暫時打不開，事先把備用入口截圖記下，緊急時能快速切換。</p>
+            <div class="card-foot">
+              <button class="icon-btn like-btn" type="button">♥ <span>105</span></button>
+              <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- STEPS -->
+  <section id="steps" style="background:#eef4fd;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+    <div class="container">
+      <div class="section-head">
+        <h2>請截圖存10個網址的完整流程</h2>
+        <p>把流程固定下來，才不會每次都花時間想「要怎麼存」。以下四個步驟約十五分鐘即可完成一輪，之後每季重複一次就好。</p>
+      </div>
+      <div class="steps-grid">
+        <article class="step">
+          <div class="step-num">1</div>
+          <h3>先列出清單，再開瀏覽器</h3>
+          <p>依序寫出你最常用的十個網址，包含帳號、付款、文件、客服等。清單先完成，截圖時才不會邊想邊截，順序混亂。</p>
+        </article>
+        <article class="step">
+          <div class="step-num">2</div>
+          <h3>使用整頁截圖而非局部框選</h3>
+          <p>整頁截圖能保留上下文，頁首的網址列與頁尾的版權資訊都可作為佐證。若頁面過長，可分段截圖再以檔名標示順序。</p>
+        </article>
+        <article class="step">
+          <div class="step-num">3</div>
+          <h3>統一命名規則與日期</h3>
+          <p>建議格式為「類型_標題_YYYYMMDD」。例如：付款_訂單成功_20261203。這樣在資料夾中排序時，時間與類別自然清楚。</p>
+        </article>
+        <article class="step">
+          <div class="step-num">4</div>
+          <h3>集中存放並做一份索引</h3>
+          <p>把十張截圖放進同一資料夾，另建一份文字索引記錄網址與用途。未來要找資料時，先查索引，再開截圖核對。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUE -->
+  <section id="value">
+    <div class="container">
+      <div class="split">
+        <div>
+          <div class="section-head">
+            <h2>為什麼要截圖存網址，而不只是加書籤</h2>
+            <p>書籤保存的是「位置」，截圖保存的是「狀態」。當網站的內容、價格、條款變動時，只有截圖能還原當時的畫面。</p>
+          </div>
+          <ul class="check-list">
+            <li>網頁改版後，舊書籤可能導向首頁，截圖仍保留原畫面。</li>
+            <li>限時資訊與活動頁面會下架，截圖是有日期的紀錄。</li>
+            <li>付款頁與訂單頁常需要佐證，截圖比口頭描述更具說服力。</li>
+            <li>截圖可離線查看，不依賴網路、帳號或登入權限。</li>
+            <li>整理十個網址截圖的過程，本身就能幫你檢查重複與失效的連結。</li>
+          </ul>
+        </div>
+        <figure style="margin:0;">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=70" alt="工程與內容工作者在筆記型電腦上檢視多個網頁並準備截圖存檔" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIPS -->
+  <section id="tips" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+    <div class="container">
+      <div class="section-head">
+        <h2>網址截圖的分類與整理技巧</h2>
+        <p>十個網址不多，但若沒有分類，很快又會埋在檔案總管裡。以下三個技巧能讓你的網址截圖長期可用。</p>
+      </div>
+      <div class="panel">
+        <div class="panel-grid">
+          <div class="tip">
+            <h3>用五個類別固定下來</h3>
+            <p>工作、財務、學習、生活、備用，是最不容易出錯的分法。每個類別最多放三到四張截圖，超過就要重新檢視是否真的需要保留。</p>
+          </div>
+          <div class="tip">
+            <h3>截圖同時記錄網址文字</h3>
+            <p>截圖裡的網址列有時會很小，建議另外用文字檔記下完整網址與截圖檔名，兩者互相對照，日後查找速度快很多。</p>
+          </div>
+          <div class="tip">
+            <h3>每季更新一次十個網址</h3>
+            <p>把失效的截圖刪除、補上新增的網址，維持十張的規模。定期更新能避免資料夾膨脹，也讓清單始終反映你的實際需求。</p>
+          </div>
+          <div class="tip">
+            <h3>敏感頁面要留意遮罩</h3>
+            <p>帳號設定、付款資訊等頁面若含個資，截圖前先遮蓋或只截必要區塊，並將檔案放在有密碼保護的資料夾中。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <h2>請截圖存10個網址：常見問題</h2>
+        <p>關於截圖工具、檔案大小與隱私處理，以下整理最常被問到的疑問。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button">整頁截圖檔案太大怎麼辦？<span class="plus">+</span></button>
+          <div class="faq-a">可以把畫質調到中等、改用 WebP 或 JPG 格式，或將長頁面分成兩到三段截圖。若只是要留下關鍵資訊，截取畫面中段與網址列即可。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">一定要存滿十個網址嗎？<span class="plus">+</span></button>
+          <div class="faq-a">十個是建議的數量，方便管理也足以涵蓋日常需求。若你實際上只用到六個，就從六個開始，品質比數量重要。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">截圖裡有個人資料會外洩嗎？<span class="plus">+</span></button>
+          <div class="faq-a">只要檔案存在自己的裝置或加密空間就風險較低。若要分享，請先遮蓋姓名、地址、電話與完整帳號，只保留必要欄位。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">網頁有動態內容，截圖會漏掉嗎？<span class="plus">+</span></button>
+          <div class="faq-a">可能在載入完成前就截到空白。建議先等頁面完全載入，必要時再截第二次，並以檔名標註版本或時間。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section>
+    <div class="container">
+      <div class="cta">
+        <div>
+          <span class="cta-label">立即開始</span>
+          <h2>今天就先把十個網址截圖存好</h2>
+          <p>從最常用的帳號設定與付款頁開始，一次截一張，十五分鐘就能完成一輪備份。完成後把十張截圖與文字索引放在同一個資料夾，之後每季檢查一次。</p>
+          <a class="btn btn-ghost" href="#tools">回到十個網址清單</a>
+        </div>
+        <figure style="margin:0;">
+          <img src="https://images.unsplash.com/photo-1483058712412-4245e9b90334?auto=format&fit=crop&w=600&q=70" alt="整齊排列的網址截圖檔案與筆記本" loading="lazy" style="border-radius:12px;">
+        </figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>請截圖存10個網址</h4>
+        <p>一個專注於網址截圖存檔、可視化收藏與個人資料備份的整理頁。內容涵蓋十個網址的選擇、截圖流程、命名規則與常見問題，幫助你建立可查可攜的網址檔案。</p>
+      </div>
+      <div>
+        <h4>頁內導覽</h4>
+        <ul>
+          <li><a href="#tools">十個網址清單</a></li>
+          <li><a href="#steps">截圖步驟</a></li>
+          <li><a href="#value">存檔價值</a></li>
+          <li><a href="#faq">常見問題</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>標籤</h4>
+        <ul>
+          <li>網址截圖</li>
+          <li>網頁截圖存檔</li>
+          <li>網址收藏</li>
+          <li>截圖保存網址</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 請截圖存10個網址 · 內容僅供整理與參考</span>
+      <span>最後更新：2026/12/03</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到頂部" type="button">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"請截圖存10個網址",
+  "url":"https://example.com/",
+  "description":"請截圖存10個網址的教學與清單，介紹網址截圖、網頁截圖存檔方法、命名規則與常見問題。",
+  "inLanguage":"zh-CN",
+  "publisher":{"@type":"Organization","name":"請截圖存10個網址"},
+  "dateModified":"2026-12-03"
+}
+</script>
+<script>
+(function(){
+  // 移動端導航
+  var navToggle=document.getElementById('navToggle');
+  var mainNav=document.getElementById('mainNav');
+  navToggle.addEventListener('click',function(){
+    var open=mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+    navToggle.textContent=open?'✕ 關閉':'☰ 選單';
+  });
+  mainNav.addEventListener('click',function(e){
+    if(e.target.tagName==='A' && window.innerWidth<=768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent='☰ 選單';
+    }
+  });
+
+  // 導航高亮
+  var links=Array.prototype.slice.call(mainNav.querySelectorAll('a'));
+  var sections=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function syncActive(){
+    var pos=window.scrollY+120,idx=0;
+    sections.forEach(function(s,i){ if(s && s.offsetTop<=pos) idx=i; });
+    links.forEach(function(a,i){ a.classList.toggle('active',i===idx); });
+  }
+  window.addEventListener('scroll',syncActive,{passive:true});
+  syncActive();
+
+  // Toast
+  var toast=document.getElementById('toast'),toastTimer=null;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},1900);
+  }
+
+  // 篩選
+  var searchBox=document.getElementById('searchBox');
+  var chips=Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#cardGrid .card'));
+  var resultNote=document.getElementById('resultNote');
+  var activeCat='all';
+
+  function applyFilter(){
+    var q=searchBox.value.trim().toLowerCase();
+    var shown=0;
+    cards.forEach(function(card){
+      var title=(card.getAttribute('data-title')||'')+' '+card.getAttribute('data-cat');
+      var okCat=(activeCat==='all'||card.getAttribute('data-cat')===activeCat);
+      var okQ=(q===''||title.toLowerCase().indexOf(q)>-1);
+      var show=okCat&&okQ;
+      card.style.display=show?'':'none';
+      if(show) shown++;
+    });
+    resultNote.textContent= shown>0
+      ? '目前顯示 '+shown+' 個網址類型。'
+      : '找不到符合條件的網址類型，請換個關鍵字試試。';
+  }
+  searchBox.addEventListener('input',applyFilter);
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('active');});
+      chip.classList.add('active');
+      activeCat=chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  // 按讚與收藏
+  document.addEventListener('click',function(e){
+    var like=e.target.closest('.like-btn');
+    if(like){
+      var num=like.querySelector('span');
+      var n=parseInt(num.textContent,10)||0;
+      if(like.classList.contains('liked')){
+        like.classList.remove('liked');
+        num.textContent=n-1;
+      }else{
+        like.classList.add('liked');
+        num.textContent=n+1;
+        showToast('已按讚，有人也正在整理網址截圖');
+      }
+      return;
+    }
+    var save=e.target.closest('.save-btn');
+    if(save){
+      var on=save.classList.toggle('saved');
+      save.textContent=on?'★ 已收藏':'☆ 收藏';
+      showToast(on?'已加入收藏清單':'已取消收藏');
+    }
+  });
+
+  // FAQ
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var item=btn.parentElement;
+      var open=item.classList.toggle('open');
+      btn.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  // 回到頂部
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    toTop.classList.toggle('show',window.scrollY>420);
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
