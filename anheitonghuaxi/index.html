@@ -1,0 +1,913 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>暗黑童话系之小红帽_小红帽暗黑改编_哥特童话诡秘叙事</title>
+<meta name="description" content="暗黑童话系之小红帽专注哥特式童话叙事与暗黑改编创作，提供角色设定、诡秘世界观、视觉美学与互动阅读体验。">
+<meta name="keywords" content="暗黑童话系之小红帽,小红帽暗黑改编,哥特童话,诡秘叙事">
+<meta name="author" content="暗黑童话系之小红帽">
+<meta property="og:title" content="暗黑童话系之小红帽｜哥特童话诡秘叙事">
+<meta property="og:description" content="以暗黑童话系之小红帽为核心的哥特美学品牌，呈现诡秘叙事、角色图鉴与互动故事体验。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --ink:#1b1420;
+  --ink-2:#2a1f33;
+  --paper:#f2ecf5;
+  --paper-2:#e4dbe9;
+  --crimson:#b3122b;
+  --crimson-2:#8c0d21;
+  --gold:#c9a227;
+  --muted:#6b5c78;
+  --line:rgba(27,20,32,.14);
+  --shadow:0 18px 40px rgba(27,20,32,.16);
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{
+  margin:0;
+  font-family:"Noto Serif SC","Songti SC","Source Han Serif SC",Georgia,serif;
+  color:var(--ink);
+  background:var(--paper);
+  line-height:1.85;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--crimson-2);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+  outline:3px solid var(--gold);outline-offset:2px;border-radius:6px;
+}
+::selection{background:var(--crimson);color:#fff}
+.wrap{width:min(1180px,92%);margin:0 auto}
+h1,h2,h3{line-height:1.35;letter-spacing:.01em}
+h2{font-size:clamp(1.5rem,3.2vw,2.2rem);margin:0 0 .6em}
+h3{font-size:1.15rem;margin:0 0 .5em}
+p{margin:0 0 1em}
+.section{padding:clamp(2.6rem,6vw,5rem) 0}
+.eyebrow{
+  font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--crimson);margin:0 0 .6rem;font-family:system-ui,sans-serif;
+}
+.lead{font-size:1.06rem;color:var(--muted);max-width:66ch}
+
+/* ---------- Header ---------- */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(27,20,32,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(201,162,39,.28);
+  color:#f6f1f8;
+}
+.bar{display:flex;align-items:center;gap:1rem;min-height:68px}
+.logo{
+  font-size:1.12rem;font-weight:700;letter-spacing:.06em;color:#fdf8ff;
+  display:flex;align-items:center;gap:.5rem;flex-shrink:0;
+}
+.logo-mark{
+  width:26px;height:30px;flex:0 0 26px;
+  background:linear-gradient(160deg,var(--crimson) 0%,var(--crimson-2) 70%);
+  clip-path:polygon(50% 0,100% 18%,92% 78%,50% 100%,8% 78%,0 18%);
+  box-shadow:0 0 0 1px rgba(201,162,39,.5) inset;
+}
+nav.main{margin-left:auto}
+nav.main ul{list-style:none;display:flex;gap:.2rem;margin:0;padding:0}
+nav.main a{
+  display:block;padding:.45rem .72rem;border-radius:8px;
+  color:#e8deef;font-size:.94rem;transition:background .2s,color .2s;
+}
+nav.main a:hover{background:rgba(179,18,43,.85);color:#fff;text-decoration:none}
+nav.main a.active{color:var(--gold)}
+.toggle{
+  display:none;margin-left:auto;background:transparent;border:1px solid rgba(201,162,39,.5);
+  color:#f6f1f8;padding:.4rem .7rem;border-radius:8px;font-size:1rem;cursor:pointer;
+}
+@media(max-width:860px){
+  .toggle{display:block}
+  nav.main{
+    position:absolute;left:0;right:0;top:100%;
+    background:#231a2c;border-bottom:1px solid rgba(201,162,39,.28);
+    display:none;padding:.5rem 4%;
+  }
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;gap:0}
+  nav.main a{padding:.72rem .4rem;border-bottom:1px solid rgba(255,255,255,.07)}
+}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;color:#f7f2f9;overflow:hidden;
+  background:
+    radial-gradient(120% 90% at 78% 12%,rgba(179,18,43,.55) 0%,rgba(27,20,32,0) 58%),
+    linear-gradient(165deg,#1b1420 0%,#2a1f33 58%,#150f1c 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 1px,transparent 1px 4px);
+  mix-blend-mode:overlay;
+}
+.hero-grid{
+  position:relative;z-index:2;display:grid;gap:2rem;align-items:center;
+  grid-template-columns:1.05fr .95fr;
+  padding:clamp(2.6rem,7vw,5.2rem) 0;
+}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;padding-bottom:2.4rem}
+  .hero-art{order:-1}
+}
+.hero h1{
+  font-size:clamp(1.9rem,5vw,3.1rem);margin:.2em 0 .5em;
+  text-shadow:0 2px 28px rgba(179,18,43,.6);
+}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{color:#dcd0e4;font-size:1.03rem;max-width:52ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.btn{
+  display:inline-block;padding:.72rem 1.5rem;border-radius:999px;font-size:.96rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .2s,color .2s;
+  font-family:system-ui,sans-serif;
+}
+.btn-primary{background:var(--crimson);color:#fff;box-shadow:0 10px 26px rgba(179,18,43,.4)}
+.btn-primary:hover{background:#cf1c38;transform:translateY(-2px);text-decoration:none}
+.btn-ghost{border-color:rgba(201,162,39,.65);color:var(--gold);background:transparent}
+.btn-ghost:hover{background:rgba(201,162,39,.14);transform:translateY(-2px);text-decoration:none}
+.hero-facts{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.2rem;
+  border-top:1px solid rgba(255,255,255,.12);padding-top:1.4rem;
+}
+.hero-facts b{display:block;font-size:1.5rem;color:var(--gold);font-family:Georgia,serif}
+.hero-facts span{font-size:.82rem;color:#c8b9d4}
+.hero-art{position:relative}
+.hero-art img{
+  border-radius:var(--radius);box-shadow:0 30px 60px rgba(0,0,0,.55);
+  border:1px solid rgba(201,162,39,.35);
+}
+.hero-art figcaption{font-size:.8rem;color:#bdaecb;margin-top:.7rem;text-align:center}
+
+/* ---------- Cards & grids ---------- */
+.grid{display:grid;gap:1.4rem}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:980px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.g3,.g2,.g4{grid-template-columns:1fr}}
+
+.card{
+  background:#fff;border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--line);box-shadow:0 6px 18px rgba(27,20,32,.06);
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:rgba(179,18,43,.4)}
+.card figure{margin:0;position:relative;overflow:hidden;aspect-ratio:16/10;background:var(--paper-2)}
+.card figure img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover figure img{transform:scale(1.06)}
+.card-body{padding:1.2rem 1.25rem 1.35rem;display:flex;flex-direction:column;flex:1}
+.card-body p{color:var(--muted);font-size:.95rem;margin-bottom:1rem}
+.tag{
+  display:inline-block;font-size:.74rem;letter-spacing:.1em;
+  color:var(--crimson);background:rgba(179,18,43,.09);
+  border-radius:999px;padding:.18rem .68rem;margin-bottom:.7rem;
+  font-family:system-ui,sans-serif;
+}
+
+/* ---------- About / text blocks ---------- */
+.band{background:linear-gradient(180deg,#ece4f1 0%,var(--paper) 100%)}
+.split{display:grid;grid-template-columns:.92fr 1.08fr;gap:2.4rem;align-items:center}
+@media(max-width:900px){.split{grid-template-columns:1fr;gap:1.6rem}}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow)}
+.quote{
+  border-left:3px solid var(--crimson);padding:.4rem 0 .4rem 1.1rem;
+  color:var(--ink-2);font-size:1.02rem;margin:1.4rem 0;
+}
+.facts-list{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;gap:.55rem}
+.facts-list li{display:flex;gap:.6rem;font-size:.96rem;color:var(--ink-2)}
+.facts-list li::before{content:"◆";color:var(--crimson);font-size:.7rem;line-height:1.9}
+
+/* ---------- Tools / filter ---------- */
+.toolbar{
+  display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:.9rem 1rem;margin-bottom:1.6rem;
+}
+.toolbar input[type="search"]{
+  flex:1 1 220px;min-width:180px;padding:.6rem .9rem;border-radius:999px;
+  border:1px solid var(--line);background:var(--paper);font-size:.95rem;
+  font-family:inherit;color:var(--ink);
+}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  border-radius:999px;padding:.36rem .95rem;font-size:.86rem;cursor:pointer;
+  transition:.2s;font-family:system-ui,sans-serif;
+}
+.chip:hover{border-color:var(--crimson);color:var(--crimson)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.result-note{font-size:.86rem;color:var(--muted);margin:0 0 1.2rem}
+.empty{
+  display:none;text-align:center;padding:2.4rem 1rem;color:var(--muted);
+  border:1px dashed var(--line);border-radius:var(--radius);background:#fff;
+}
+
+/* ---------- Actions row ---------- */
+.actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:auto;align-items:center}
+.mini{
+  border:1px solid var(--line);background:var(--paper);color:var(--ink-2);
+  border-radius:999px;padding:.32rem .78rem;font-size:.82rem;cursor:pointer;
+  transition:.2s;font-family:system-ui,sans-serif;
+}
+.mini:hover{border-color:var(--crimson);color:var(--crimson);background:#fff}
+.mini.liked{background:var(--crimson);color:#fff;border-color:var(--crimson)}
+.mini.saved{background:var(--gold);color:#241a05;border-color:var(--gold)}
+
+/* ---------- FAQ ---------- */
+.faq{display:grid;gap:.7rem;max-width:900px;margin:0 auto}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.faq-item h3{margin:0;font-size:1rem}
+.faq-item button{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.2rem;
+  font:inherit;font-size:1rem;color:var(--ink);cursor:pointer;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-item button::after{content:"+";color:var(--crimson);font-size:1.2rem;transition:transform .25s}
+.faq-item.open button::after{transform:rotate(45deg)}
+.faq-panel{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.2rem}
+.faq-panel p{padding-bottom:1rem;color:var(--muted);font-size:.95rem;margin:0}
+.faq-item.open .faq-panel{max-height:340px}
+
+/* ---------- Timeline ---------- */
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--crimson),var(--gold))}
+.timeline li{position:relative;padding:0 0 1.7rem 2.6rem}
+.timeline li::before{
+  content:"";position:absolute;left:4px;top:.55rem;width:16px;height:16px;border-radius:50%;
+  background:#fff;border:3px solid var(--crimson);box-shadow:0 0 0 4px rgba(179,18,43,.12);
+}
+.timeline time{display:block;font-size:.82rem;letter-spacing:.12em;color:var(--crimson);font-family:system-ui,sans-serif}
+.timeline strong{display:block;margin:.2rem 0 .3rem}
+.timeline p{color:var(--muted);font-size:.95rem;margin:0}
+
+/* ---------- Subscribe ---------- */
+.subscribe{
+  background:linear-gradient(150deg,#1b1420 0%,#2d2038 100%);
+  color:#f5eff8;border-radius:var(--radius);padding:clamp(1.8rem,4vw,3rem);
+  display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;
+}
+@media(max-width:820px){.subscribe{grid-template-columns:1fr}}
+.subscribe h2{color:#fff}
+.subscribe p{color:#cfc0da;font-size:.97rem}
+.form-row{display:flex;flex-wrap:wrap;gap:.6rem}
+.form-row input{
+  flex:1 1 200px;padding:.72rem 1rem;border-radius:999px;border:1px solid rgba(201,162,39,.45);
+  background:rgba(255,255,255,.08);color:#fff;font-size:.95rem;font-family:inherit;
+}
+.form-row input::placeholder{color:#b9a8c7}
+.msg{font-size:.86rem;color:var(--gold);min-height:1.4em;margin:.7rem 0 0;font-family:system-ui,sans-serif}
+
+/* ---------- Footer ---------- */
+footer.site{
+  background:#160f1d;color:#b8a9c6;padding:clamp(2.2rem,5vw,3.4rem) 0 1.4rem;
+  border-top:1px solid rgba(201,162,39,.3);font-size:.92rem;
+}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem}
+@media(max-width:820px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.foot-grid{grid-template-columns:1fr}}
+footer.site h3{color:#f0e6f7;font-size:.98rem;letter-spacing:.06em}
+footer.site ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+footer.site a{color:#b8a9c6}
+footer.site a:hover{color:var(--gold)}
+.copyright{
+  margin-top:2.2rem;padding-top:1.1rem;border-top:1px solid rgba(255,255,255,.1);
+  display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.84rem;color:#8d7f9c;
+}
+
+/* ---------- Toast & top ---------- */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,140%);
+  background:var(--ink);color:#f8f2fb;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.9rem;z-index:99;box-shadow:var(--shadow);border:1px solid rgba(201,162,39,.5);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1);font-family:system-ui,sans-serif;
+}
+.toast.show{transform:translate(-50%,0)}
+.totop{
+  position:fixed;right:18px;bottom:22px;z-index:60;
+  width:46px;height:46px;border-radius:50%;border:1px solid rgba(201,162,39,.6);
+  background:var(--crimson);color:#fff;font-size:1.1rem;cursor:pointer;
+  opacity:0;pointer-events:none;transition:.3s;box-shadow:0 10px 24px rgba(179,18,43,.4);
+}
+.totop.show{opacity:1;pointer-events:auto}
+.totop:hover{background:#cf1c38}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="暗黑童话系之小红帽 首页">
+      <span class="logo-mark" aria-hidden="true"></span>
+      暗黑童话系之小红帽
+    </a>
+    <button class="toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#about">诡境设定</a></li>
+        <li><a href="#roles">角色图鉴</a></li>
+        <li><a href="#archive">叙事档案</a></li>
+        <li><a href="#aesthetic">视觉美学</a></li>
+        <li><a href="#timeline">创作年表</a></li>
+        <li><a href="#faq">常见疑问</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Gothic Fairytale · 诡秘叙事</p>
+        <h1 id="heroTitle">暗黑童话系之小红帽，<br>把林间的<em>红</em>写成黄昏的证词</h1>
+        <p>我们以暗黑童话系之小红帽为叙事原点，拆解那条被反复讲述的林间小径：斗篷为什么必须是红，狼为什么永远会说真话，祖母的屋门在午夜之后究竟藏着什么。这里既有哥特气质的角色图鉴，也有克制的文本实验与互动阅读。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#archive">进入叙事档案</a>
+          <a class="btn btn-ghost" href="#roles">查看角色图鉴</a>
+        </div>
+        <div class="hero-facts">
+          <div><b>12</b><span>主线角色设定</span></div>
+          <div><b>36</b><span>短篇叙事文本</span></div>
+          <div><b>7</b><span>视觉母题谱系</span></div>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <img src="https://images.unsplash.com/photo-1519074069444-1ba4fff66d16?auto=format&fit=crop&w=900&q=70" alt="暗黑童话系之小红帽主题的黄昏林间小径，红斗篷少女独行于雾中" width="900" height="600" loading="eager">
+        <figcaption>林径上的红色，是整部暗黑童话系之小红帽的视觉锚点</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="about" aria-labelledby="aboutTitle">
+    <div class="wrap">
+      <p class="eyebrow">About the Realm</p>
+      <h2 id="aboutTitle">暗黑童话系之小红帽的诡境设定</h2>
+      <p class="lead">暗黑童话系之小红帽并不把童话当作儿童读物，而把它视为一份继承了几百年的夜间备忘录。它的内核不是猎人与狼的对立，而是一次关于信任、延迟与辨认真相的缓慢练习。</p>
+      <div class="grid g3" style="margin-top:2rem">
+        <article class="card">
+          <figure><img src="https://images.unsplash.com/photo-1476820865390-c52aeebb9891?auto=format&fit=crop&w=700&q=70" alt="暗黑童话系之小红帽设定中的雾锁林地与零星光点" width="700" height="438" loading="lazy"></figure>
+          <div class="card-body">
+            <span class="tag">地理设定</span>
+            <h3>雾化的林径</h3>
+            <p>在暗黑童话系之小红帽的世界观里，林径并非固定坐标。雾气每三小时改变一次走向，只有红色织物能被它记住。少女的斗篷因此不是装饰，而是一枚可被追踪的凭证。</p>
+          </div>
+        </article>
+        <article class="card">
+          <figure><img src="https://images.unsplash.com/photo-1508780709619-79562169bc64?auto=format&fit=crop&w=700&q=70" alt="暗黑童话系之小红帽世界观中的旧屋门与烛光" width="700" height="438" loading="lazy"></figure>
+          <div class="card-body">
+            <span class="tag">建筑设定</span>
+            <h3>祖母的木屋</h3>
+            <p>木屋只有一扇朝北的门和两把从不配对的锁。门后没有固定的房间布局，它会按进入者的记忆重排。这种不确定性，让每一次探望祖母都成为一次重新认识的过程。</p>
+          </div>
+        </article>
+        <article class="card">
+          <figure><img src="https://images.unsplash.com/photo-1507434965515-61970f2bd7c6?auto=format&fit=crop&w=700&q=70" alt="暗黑童话系之小红帽中夜里睁眼的狼形剪影" width="700" height="438" loading="lazy"></figure>
+          <div class="card-body">
+            <span class="tag">规则设定</span>
+            <h3>狼的三次问话</h3>
+            <p>狼不撒谎，它只提问：你的耳朵、你的眼睛、你的牙齿。三问之后，承接者的身份便发生位移。暗黑童话系之小红帽保留这条古老规则，因为提问本身就是一种吞噬。</p>
+          </div>
+        </article>
+      </div>
+      <blockquote class="quote">“真正的暗黑童话系之小红帽，不是让恐惧登场，而是让恐惧获得一份清晰可读的时间表。”</blockquote>
+      <ul class="facts-list">
+        <li>叙事基调：低温、克制、留白，避免血浆式刺激。</li>
+        <li>文本来源：欧洲口传版本与十九世纪整理的异文对照。</li>
+        <li>阅读方式：可线性通读，也可按角色与母题交叉索引。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section band" id="roles" aria-labelledby="rolesTitle">
+    <div class="wrap">
+      <p class="eyebrow">Character Atlas</p>
+      <h2 id="rolesTitle">暗黑童话系之小红帽角色图鉴：谁在讲，谁在听</h2>
+      <p class="lead">角色并非善恶两分。在暗黑童话系之小红帽的图鉴中，每个人都同时占据讲述者与聆听者的位置，这种双重身份构成了整部故事的张力。以下筛选可按关键词快速查找角色设定。</p>
+
+      <div class="toolbar" role="search">
+        <input type="search" id="roleSearch" placeholder="搜索角色或母题，例如：狼、斗篷、祖母" aria-label="搜索角色">
+        <div class="chips" id="roleChips">
+          <button class="chip on" data-filter="all">全部</button>
+          <button class="chip" data-filter="少女">少女</button>
+          <button class="chip" data-filter="野兽">野兽</button>
+          <button class="chip" data-filter="屋内">屋内</button>
+          <button class="chip" data-filter="旁白">旁白</button>
+        </div>
+      </div>
+      <p class="result-note" id="resultNote">共 8 条角色设定</p>
+
+      <div class="grid g4" id="roleGrid">
+        <article class="card" data-cat="少女" data-keywords="小红帽 斗篷 少女 红织物">
+          <figure><img src="https://images.unsplash.com/photo-1520975954732-35dd22299614?auto=format&fit=crop&w=600&q=70" alt="暗黑童话系之小红帽角色设定：披红斗篷的少女侧影" width="600" height="420" loading="lazy"></figure>
+          <div class="card-body">
+            <span class="tag">少女</span>
+            <h3>披红斗篷的少女</h3>
+            <p>织云，十六岁。她早已知道林中有狼，却仍选择出发，因为她要把一只针包送到北屋。斗篷是她留下痕迹的方式，也是她唯一允许自己保持鲜艳的部分。</p>
+            <div class="actions">
+              <button class="mini" data-like aria-label="点赞披红斗篷的少女"><span class="num">128</span> 赞</button>
+              <button class="mini" data-save aria-label="收藏披红斗篷的少女">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="野兽" data-keywords="狼 提问 嗓音 森林">
+          <figure><img src="https://images.unsplash.com/photo-1474511320723-9a56873867b5?auto=format&fit=crop&w=600&q=70" alt="暗黑童话系之小红帽角色设定：林地中倏忽而过的狼影" width="600" height="420" loading="lazy"></figure>
+          <div class="card-body">
+            <span class="tag">野兽</span>
+            <h3>会提问的灰狼</h3>
+            <p>它从不撒谎，只负责让真相提前发生。嗓音像旧门轴，句尾总带一个向上的弯。它最擅长的事，是让听者自愿把恐惧说出口。</p>
+            <div class="actions">
+              <button class="mini" data-like aria-label="点赞会提问的灰狼"><span class="num">214</span> 赞</button>
+              <button class="mini" data-save aria-label="收藏会提问的灰狼">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="屋内" data-keywords="祖母 木屋 针线 记忆">
+          <figure><img src="https://images.unsplash.com/photo-1493906404194-60a8dbcd59a0?auto=format&fit=crop&w=600&q=70" alt="暗黑童话系之小红帽角色设定：木屋窗边整理针线的祖母" width="600" height="420" loading="lazy"></figure>
+          <div class="card-body">
+            <span class="tag">屋内</span>
+            <h3>不必被拯救的祖母</h3>
+            <p>她把针线排成密码，把每一次叩门当成一次校对。她从未等待救援，她等待的是一种正确的辨认方式。针包送到那天，她只说了一句：你终于记起来了。</p>
+            <div class="actions">
+              <button class="mini" data-like aria-label="点赞不必被拯救的祖母"><span class="num">96</span> 赞</button>
+              <button class="mini" data-save aria-label="收藏不必被拯救的祖母">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="屋内" data-keywords="猎人 斧 旁观 迟来">
+          <figure><img src="https://images.unsplash.com/photo-1523289333742-be1143f6b766?auto=format&fit=crop&w=600&q=70" alt="暗黑童话系之小红帽角色设定：持斧猎人在林边停步" width="600" height="420" loading="lazy"></figure>
+          <div class="card-body">
+            <span class="tag">屋内</span>
+            <h3>迟到的猎人</h3>
+            <p>他不迟到，他只是总在结局之后才被写进故事。斧头长久地挂在他背上，像一句被拖延的证词。暗黑童话系之小红帽让他成为时间错位的象征。</p>
+            <div class="actions">
+              <button class="mini" data-like aria-label="点赞迟到的猎人"><span class="num">77</span> 赞</button>
+              <button class="mini" data-save aria-label="收藏迟到的猎人">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="少女" data-keywords="母亲 黄油 叮嘱 分岔">
+          <figure><img src="https://images.unsplash.com/photo-1483664852095-d6cc6870702d?auto=format&fit=crop&w=600&q=70" alt="暗黑童话系之小红帽角色设定：门廊下叮嘱女儿的母亲" width="600" height="420" loading="lazy"></figure>
+          <div class="card-body">
+            <span class="tag">少女</span>
+            <h3>给三句叮嘱的母亲</h3>
+            <p>黄油、别走岔路、天黑前回来。三句叮嘱分别对应味觉、路径与时间，是暗黑童话系之小红帽里最实用的一则生存指南。她把焦虑压缩成了三个可执行指令。</p>
+            <div class="actions">
+              <button class="mini" data-like aria-label="点赞给三句叮嘱的母亲"><span class="num">63</span> 赞</button>
+              <button class="mini" data-save aria-label="收藏给三句叮嘱的母亲">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="野兽" data-keywords="水井 回声 井底">
+          <figure><img src="https://images.unsplash.com/photo-1533520700912-e5b0e6bb03cb?auto=format&fit=crop&w=600&q=70" alt="暗黑童话系之小红帽母题：林中的石井与水面倒影" width="600" height="420" loading="lazy"></figure>
+          <div class="card-body">
+            <span class="tag">野兽</span>
+            <h3>井里的回答</h3>
+            <p>它不出现，只负责回应。少女每次问“哪里”，井里便答“再往里”。这个永不现身的角色，是暗黑童话系之小红帽中最古老的恐惧形式：没有人格，只有回声。</p>
+            <div class="actions">
+              <button class="mini" data-like aria-label="点赞井里的回答"><span class="num">58</span> 赞</button>
+              <button class="mini" data-save aria-label="收藏井里的回答">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="旁白" data-keywords="旁白 讲述者 声音 手稿">
+          <figure><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=600&q=70" alt="暗黑童话系之小红帽档案：夜雾中的手稿与烛火" width="600" height="420" loading="lazy"></figure>
+          <div class="card-body">
+            <span class="tag">旁白</span>
+            <h3>手稿里的旁白</h3>
+            <p>旁白是唯一知道全部版本的人，却故意只给一个半。它用气候代替情绪，用距离代替判断。阅读暗黑童话系之小红帽时，旁白往往比狼更值得警惕。</p>
+            <div class="actions">
+              <button class="mini" data-like aria-label="点赞手稿里的旁白"><span class="num">45</span> 赞</button>
+              <button class="mini" data-save aria-label="收藏手稿里的旁白">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="少女" data-keywords="同伴 同行 影子 路标">
+          <figure><img src="https://images.unsplash.com/photo-1500964757637-c85e8a162699?auto=format&fit=crop&w=600&q=70" alt="暗黑童话系之小红帽角色设定：黄昏山径上的同行者背影" width="600" height="420" loading="lazy"></figure>
+          <div class="card-body">
+            <span class="tag">少女</span>
+            <h3>半路出现的同行者</h3>
+            <p>她总在岔路口出现，提供一句看似友善的建议，然后消失。后来读者才明白，那其实是被露水打湿的路标。暗黑童话系之小红帽用她提醒：捷径常常伪装成人。</p>
+            <div class="actions">
+              <button class="mini" data-like aria-label="点赞半路出现的同行者"><span class="num">39</span> 赞</button>
+              <button class="mini" data-save aria-label="收藏半路出现的同行者">收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="empty" id="emptyNote">没有匹配的角色设定，换一个词试试，例如“狼”或“木屋”。</div>
+    </div>
+  </section>
+
+  <section class="section" id="archive" aria-labelledby="archiveTitle">
+    <div class="wrap">
+      <p class="eyebrow">Narrative Archive</p>
+      <h2 id="archiveTitle">叙事档案：暗黑童话系之小红帽的四个切片</h2>
+      <p class="lead">同一段林间行程，被我们切成四个切片。它们可以被单独阅读，也可以连成一条完整的路径。每则切片都保留了口传版本中那种略显固执的重复。</p>
+
+      <div class="grid g2" style="margin-top:2rem">
+        <article class="card">
+          <figure><img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=70" alt="暗黑童话系之小红帽叙事切片：晨雾中的林间入口" width="800" height="500" loading="lazy"></figure>
+          <div class="card-body">
+            <span class="tag">切片一 · 出发</span>
+            <h3>雾在六点十七分改道</h3>
+            <p>少女在第三棵白桦处停下，数了一遍篮子里的东西：黄油、面包、针包。她数到第三遍时，雾已经换了方向。暗黑童话系之小红帽的开篇从不解释恐惧，只让人物多确认一次自己的行李。</p>
+            <div class="actions">
+              <button class="mini" data-like aria-label="点赞叙事切片一"><span class="num">142</span> 赞</button>
+              <button class="mini" data-save aria-label="收藏叙事切片一">收藏</button>
+              <button class="mini" data-copy data-url="#archive" aria-label="复制叙事切片一链接">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <figure><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=70" alt="暗黑童话系之小红帽叙事切片：岔路与不被选择的另一条小径" width="800" height="500" loading="lazy"></figure>
+          <div class="card-body">
+            <span class="tag">切片二 · 岔路</span>
+            <h3>岔路口的三块石头</h3>
+            <p>两块石头朝北，一块朝南。朝南的那块上压着一根湿树枝，像是谁刻意留下的邀请。她选了北边，却把发带解下来系在枝头。这个动作后来成为整顿林中唯一的红色路标。</p>
+            <div class="actions">
+              <button class="mini" data-like aria-label="点赞叙事切片二"><span class="num">117</span> 赞</button>
+              <button class="mini" data-save aria-label="收藏叙事切片二">收藏</button>
+              <button class="mini" data-copy data-url="#archive" aria-label="复制叙事切片二链接">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <figure><img src="https://images.unsplash.com/photo-1511884642898-4c92249e20b6?auto=format&fit=crop&w=800&q=70" alt="暗黑童话系之小红帽叙事切片：老屋门前的灯与长影" width="800" height="500" loading="lazy"></figure>
+          <div class="card-body">
+            <span class="tag">切片三 · 叩门</span>
+            <h3>门内的第一句问话</h3>
+            <p>门开了一条缝，里面的光比外面的黄昏更早进入夜晚。第一句问话不是在问访客，而是在问时间：你来的时候，路上有几只鸟？少女答了三只，门便开了。暗黑童话系之小红帽里的门，从不为身份开启。</p>
+            <div class="actions">
+              <button class="mini" data-like aria-label="点赞叙事切片三"><span class="num">165</span> 赞</button>
+              <button class="mini" data-save aria-label="收藏叙事切片三">收藏</button>
+              <button class="mini" data-copy data-url="#archive" aria-label="复制叙事切片三链接">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <figure><img src="https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?auto=format&fit=crop&w=800&q=70" alt="暗黑童话系之小红帽叙事切片：清晨山脊上的雾散与归途" width="800" height="500" loading="lazy"></figure>
+          <div class="card-body">
+            <span class="tag">切片四 · 归途</span>
+            <h3>天亮之后的针脚印</h3>
+            <p>晨光到来时，林径重新变得笔直。少女蹲下，把散落的针脚一根根捡回篮子，按长短排好。她没有带走任何东西，也没有留下任何解释。暗黑童话系之小红帽的结尾总是这样：惩罚不含暴力，只含确认。</p>
+            <div class="actions">
+              <button class="mini" data-like aria-label="点赞叙事切片四"><span class="num">188</span> 赞</button>
+              <button class="mini" data-save aria-label="收藏叙事切片四">收藏</button>
+              <button class="mini" data-copy data-url="#archive" aria-label="复制叙事切片四链接">复制链接</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band" id="aesthetic" aria-labelledby="aestheticTitle">
+    <div class="wrap split">
+      <figure>
+        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=70" alt="暗黑童话系之小红帽视觉母题：夜色、烛光与红色织物的对比" width="800" height="560" loading="lazy">
+      </figure>
+      <div>
+        <p class="eyebrow">Visual Grammar</p>
+        <h2 id="aestheticTitle">暗黑童话系之小红帽的视觉美学</h2>
+        <p>哥特气质不等于黑暗。我们给暗黑童话系之小红帽确定了一套克制的视觉语法：以深紫黑作为夜，以绯红作为唯一的信号色，以旧金作为时间的刻度。三种颜色分工明确，不允许额外的高饱和色进入画面。</p>
+        <p>材质上使用羊毛、亚麻、旧木与雾面玻璃，避免金属反光。所有图片都保留颗粒与轻微失焦，让观看者始终处在“听见了什么”而非“看清了什么”的状态。这种处理方式，让暗黑童话系之小红帽的叙事语气与画面语气保持一致。</p>
+        <blockquote class="quote">红色只出现在两处：斗篷与伤口。其余画面由夜色、雾与旧金承担。</blockquote>
+        <ul class="facts-list">
+          <li>主色：绯红 #B3122B，用于节点、按钮与唯一光源。</li>
+          <li>中性色：夜紫黑 #1B1420 与雾灰紫 #E4DBE9，承担大部分面积。</li>
+          <li>辅助色：旧金 #C9A227，用于时间标记与细线结构。</li>
+          <li>字体：衬线中文正文配系统无衬线标签，形成讲述与标注的区分。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="timeline" aria-labelledby="timelineTitle">
+    <div class="wrap">
+      <p class="eyebrow">Creation Chronicle</p>
+      <h2 id="timelineTitle">暗黑童话系之小红帽创作年表</h2>
+      <p class="lead">从手稿到可交互的阅读现场，暗黑童话系之小红帽的每一次推进都围绕同一个问题：怎样让古老的故事重新变成一次在场的经验。</p>
+      <ol class="timeline" style="margin-top:2rem">
+        <li>
+          <time>2024 年春</time>
+          <strong>异文校勘完成</strong>
+          <p>完成十七个口传版本与两个整理版本的对照，确定暗黑童话系之小红帽的三条叙事主轴：路径、问话、辨认。</p>
+        </li>
+        <li>
+          <time>2024 年秋</time>
+          <strong>角色图鉴雏形</strong>
+          <p>为十二位角色撰写双重身份设定，强调每个人都在讲述与聆听之间来回移动，避免单一善恶划分。</p>
+        </li>
+        <li>
+          <time>2025 年夏</time>
+          <strong>视觉母题定型</strong>
+          <p>确定绯红、夜紫黑与旧金三色体系，并确立“模糊优先于清晰”的图像处理原则。</p>
+        </li>
+        <li>
+          <time>2026 年冬</time>
+          <strong>互动阅读上线</strong>
+          <p>叙事档案开放检索与筛选，读者可按角色、母题与切片路径交叉访问，形成可反复通行的林间书架。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section band" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <p class="eyebrow">Questions</p>
+      <h2 id="faqTitle" style="text-align:center">关于暗黑童话系之小红帽的常见疑问</h2>
+      <div class="faq" style="margin-top:1.6rem">
+        <div class="faq-item">
+          <h3><button type="button" aria-expanded="false">暗黑童话系之小红帽适合给儿童看吗？</button></h3>
+          <div class="faq-panel"><p>更适合青少年与成年读者。文本刻意回避血腥描写，但保留了不适与不安的情绪浓度。若需要与儿童共读，建议从“角色图鉴”中语气最温和的条目开始，并提前说明提问是一种叙事手段。</p></div>
+        </div>
+        <div class="faq-item">
+          <h3><button type="button" aria-expanded="false">为什么狼从不撒谎？</button></h3>
+          <div class="faq-panel"><p>这是暗黑童话系之小红帽最重要的规则之一。狼的力量来自提问而非欺骗，它让真相主动浮出水面。保持这条规则，可以让故事从“被骗”转向“如何辨认”，从而在语气上更克制、更耐读。</p></div>
+        </div>
+        <div class="faq-item">
+          <h3><button type="button" aria-expanded="false">页面里的角色和切片可以单独引用吗？</button></h3>
+          <div class="faq-panel"><p>可以。每个角色卡片与叙事切片都提供复制链接功能，点击后会出现提示，方便你在讨论中引用具体条目。引用时建议同时标注条目名称，以免不同条目之间产生混淆。</p></div>
+        </div>
+        <div class="faq-item">
+          <h3><button type="button" aria-expanded="false">如何参与文本征集或反馈修改建议？</button></h3>
+          <div class="faq-panel"><p>页面底部提供订阅入口，填写邮箱后即可收到下一轮征集的说明。你也可以在阅读时点击收藏，页面会记住你关注的条目，后续整理时我们只针对被收藏的条目展开讨论。</p></div>
+        </div>
+        <div class="faq-item">
+          <h3><button type="button" aria-expanded="false">这个品牌会继续拓展新的童话系列吗？</button></h3>
+          <div class="faq-panel"><p>会。暗黑童话系之小红帽是系列的第一部，方法论完成之后再进入下一部童话。所有系列共享同一套视觉语法与提问规则，以保证读者在不同故事之间获得连续的阅读体验。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="subTitle">
+    <div class="wrap">
+      <div class="subscribe">
+        <div>
+          <p class="eyebrow" style="color:var(--gold)">Stay in the Story</p>
+          <h2 id="subTitle">订阅林间来信，获取暗黑童话系之小红帽新文本</h2>
+          <p>每月一封，包含新上线的叙事切片、角色设定修订说明与视觉母题解读。不发送无关内容，可随时退订。</p>
+        </div>
+        <form id="subForm" novalidate>
+          <div class="form-row">
+            <input type="email" id="subEmail" placeholder="你的邮箱地址" aria-label="邮箱地址" required>
+            <button class="btn btn-primary" type="submit">订阅来信</button>
+          </div>
+          <p class="msg" id="subMsg" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>暗黑童话系之小红帽</h3>
+        <p>以哥特式童话叙事为核心的独立创作品牌，专注于暗黑童话系之小红帽的异文整理、角色设定与互动阅读体验，让古老的故事重新具备在场的重量。</p>
+      </div>
+      <div>
+        <h3>内容导览</h3>
+        <ul>
+          <li><a href="#about">诡境设定</a></li>
+          <li><a href="#roles">角色图鉴</a></li>
+          <li><a href="#archive">叙事档案</a></li>
+          <li><a href="#aesthetic">视觉美学</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>专题索引</h3>
+        <ul>
+          <li><a href="#roles">小红帽暗黑改编</a></li>
+          <li><a href="#aesthetic">哥特童话美学</a></li>
+          <li><a href="#archive">诡秘叙事文本</a></li>
+          <li><a href="#timeline">创作年表</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>参与方式</h3>
+        <ul>
+          <li><a href="#faq">常见疑问</a></li>
+          <li><a href="#top">订阅来信</a></li>
+          <li><a href="#archive">引用与分享</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 暗黑童话系之小红帽 · 哥特童话诡秘叙事站</span>
+      <span>本站故事与角色设定均为原创虚构内容</span>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"暗黑童话系之小红帽",
+  "description":"暗黑童话系之小红帽专注哥特式童话叙事与暗黑改编创作，提供角色设定、诡秘世界观、视觉美学与互动阅读体验。",
+  "inLanguage":"zh-CN",
+  "keywords":"暗黑童话系之小红帽,小红帽暗黑改编,哥特童话,诡秘叙事",
+  "publisher":{
+    "@type":"Organization",
+    "name":"暗黑童话系之小红帽"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"暗黑童话系之小红帽适合给儿童看吗？","acceptedAnswer":{"@type":"Answer","text":"更适合青少年与成年读者，文本回避血腥描写但保留不安情绪浓度。"}},
+    {"@type":"Question","name":"为什么狼从不撒谎？","acceptedAnswer":{"@type":"Answer","text":"狼的力量来自提问而非欺骗，让真相主动浮出水面，使故事从被骗转向如何辨认。"}},
+    {"@type":"Question","name":"页面里的角色和切片可以单独引用吗？","acceptedAnswer":{"@type":"Answer","text":"可以，每个角色卡片与叙事切片都提供复制链接功能并给出提示。"}}
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 860){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 搜索与标签筛选 */
+  var roleSearch = document.getElementById('roleSearch');
+  var roleGrid = document.getElementById('roleGrid');
+  var roleCards = Array.prototype.slice.call(roleGrid.querySelectorAll('.card'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#roleChips .chip'));
+  var resultNote = document.getElementById('resultNote');
+  var emptyNote = document.getElementById('emptyNote');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var q = roleSearch.value.trim().toLowerCase();
+    var visible = 0;
+    roleCards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var kw = card.getAttribute('data-keywords').toLowerCase();
+      var text = card.textContent.toLowerCase();
+      var matchCat = activeFilter === 'all' || cat === activeFilter;
+      var matchQ = q === '' || kw.indexOf(q) > -1 || text.indexOf(q) > -1;
+      var show = matchCat && matchQ;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    resultNote.textContent = '共 ' + visible + ' 条角色设定';
+    emptyNote.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('on'); });
+      chip.classList.add('on');
+      activeFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  roleSearch.addEventListener('input', applyFilter);
+
+  /* 点赞与收藏 */
+  document.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('[data-like]');
+    if(likeBtn){
+      var numEl = likeBtn.querySelector('.num');
+      var n = parseInt(numEl.textContent, 10);
+      if(likeBtn.classList.contains('liked')){
+        likeBtn.classList.remove('liked');
+        numEl.textContent = n - 1;
+      }else{
+        likeBtn.classList.add('liked');
+        numEl.textContent = n + 1;
+      }
+      return;
+    }
+    var saveBtn = e.target.closest('[data-save]');
+    if(saveBtn){
+      var on = saveBtn.classList.toggle('saved');
+      saveBtn.textContent = on ? '已收藏' : '收藏';
+      showToast(on ? '已收藏该设定，稍后可在此条目继续阅读' : '已取消收藏');
+      return;
+    }
+    var copyBtn = e.target.closest('[data-copy]');
+    if(copyBtn){
+      var url = location.origin + location.pathname + (copyBtn.getAttribute('data-url') || '');
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){
+          showToast('链接已复制，可分享给同好');
+        }).catch(function(){
+          showToast('链接已复制：' + url);
+        });
+      }else{
+        showToast('链接已复制：' + url);
+      }
+      return;
+    }
+  });
+
+  /* FAQ 展开折叠 */
+  var faqButtons = Array.prototype.slice.call(document.querySelectorAll('.faq-item button'));
+  faqButtons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.faq-item');
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 订阅表单 */
+  var subForm = document.getElementById('subForm');
+  var subEmail = document.getElementById('subEmail');
+  var subMsg = document.getElementById('subMsg');
+  subForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = subEmail.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){
+      subMsg.textContent = '请输入有效的邮箱地址后再订阅。';
+      subEmail.focus();
+      return;
+    }
+    subMsg.textContent = '订阅成功，下一封林间来信将发送至 ' + v;
+    subEmail.value = '';
+    showToast('已加入暗黑童话系之小红帽来信名单');
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 520){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 导航高亮 */
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('nav.main a'));
+  window.addEventListener('scroll', function(){
+    var pos = window.scrollY + 120;
+    var current = '';
+    sections.forEach(function(sec){
+      if(sec.offsetTop <= pos){ current = sec.id; }
+    });
+    navLinks.forEach(function(a){
+      var href = a.getAttribute('href');
+      a.classList.toggle('active', href === '#' + current);
+    });
+  }, {passive:true});
+})();
+</script>
+</body>
+</html>
